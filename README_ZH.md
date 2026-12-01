@@ -210,3 +210,5 @@ mvn clean verify
 ## 许可
 
 本项目代码使用 [MIT](LICENSE)。运行时依赖的许可与署名信息见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 `licenses/`。
+
+使用 `flowtrail validate FILE --show-steps` 可预览按执行顺序排列的步骤 ID 与类型，也支持用 `--json` 输出。

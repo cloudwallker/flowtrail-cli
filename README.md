@@ -210,3 +210,5 @@ Automated tests use temporary directories and random ports, without public API d
 ## License
 
 Project code is licensed under [MIT](LICENSE). Runtime dependency licenses and attribution are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [licenses/](licenses/).
+
+Use `flowtrail validate FILE --show-steps` to preview step IDs and types in execution order. Add `--json` for structured output.
