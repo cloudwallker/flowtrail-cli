@@ -25,6 +25,17 @@ class FlowTrailTest {
   @TempDir Path directory;
 
   @Test
+  void initCanCreateParentDirectoriesAndStillRefusesOverwrite() throws Exception {
+    Path nested = directory.resolve("examples/deep/flow.json");
+    assertNotEquals(0, invoke("init", nested.toString()).code());
+    assertEquals(0, invoke("init", "--parents", nested.toString()).code());
+    assertEquals(0, invoke("validate", nested.toString()).code());
+    Files.writeString(nested, "keep original");
+    assertNotEquals(0, invoke("init", "--parents", nested.toString()).code());
+    assertEquals("keep original", Files.readString(nested));
+  }
+
+  @Test
   void helpListsTheFourCommands() {
     Result result = invoke("--help");
     assertEquals(0, result.code());
