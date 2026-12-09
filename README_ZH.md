@@ -210,3 +210,5 @@ mvn clean verify
 ## 许可
 
 本项目代码使用 [MIT](LICENSE)。运行时依赖的许可与署名信息见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 `licenses/`。
+
+用 `flowtrail init --parents examples/local/flow.json` 可在新目录中初始化示例。已有同名文件会保留。
