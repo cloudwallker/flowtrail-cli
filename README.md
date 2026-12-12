@@ -218,3 +218,5 @@ Keyword retrieval splits adjacent acronyms and title-case words. For `parseJSONV
 Keyword search recognizes code identifiers embedded in Chinese without spaces. For example, `查询HTTPClient状态` yields `http` and `client` while retaining the full token and Chinese bigrams. Rebuild existing indexes to include the extra terms.
 
 Use `flowtrail validate FILE --show-steps` to preview step IDs and types in execution order. Add `--json` for structured output.
+
+Use `--mode KEYWORD` to search indexed text without loading stored vectors. This also works when a vector payload is damaged. Vector and hybrid queries still validate the vectors they use. Rebuild the index to repair damaged vectors.

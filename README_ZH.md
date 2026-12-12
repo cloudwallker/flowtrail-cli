@@ -218,3 +218,5 @@ mvn clean verify
 关键词检索会拆分紧贴中文的代码标识符。例如 `查询HTTPClient状态` 会提取 `http` 与 `client`，同时保留整词和中文双字词。已有索引可通过重建纳入新词。
 
 使用 `flowtrail validate FILE --show-steps` 可预览按执行顺序排列的步骤 ID 与类型，也支持用 `--json` 输出。
+
+使用 `--mode KEYWORD` 可以直接检索索引文本，即使单条向量数据损坏也能查到关键词。向量检索和混合检索仍会校验所使用的向量。修复损坏的向量需要重建索引。

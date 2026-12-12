@@ -288,7 +288,7 @@ public final class CodeIndex {
     }
     long embeddingNanos = System.nanoTime() - embeddingStarted;
     long vectorStarted = System.nanoTime();
-    var stored = readChunks();
+    var stored = readChunks(queryVector != null);
     var vectorScores = new ArrayList<Double>();
     for (var row : stored)
       vectorScores.add(queryVector == null ? 0 : cosine(queryVector, row.vector()));
@@ -529,12 +529,14 @@ public final class CodeIndex {
     }
   }
 
-  private List<Stored> readChunks() {
+  private List<Stored> readChunks(boolean withVectors) {
     try (var c = db.open();
         var s =
             c.prepareStatement(
                 "SELECT"
-                    + " c.path,c.symbol,c.kind,c.start_line,c.end_line,c.content,c.vector,f.stale,f.hash"
+                    + " c.path,c.symbol,c.kind,c.start_line,c.end_line,c.content,"
+                    + (withVectors ? "c.vector" : "NULL")
+                    + ",f.stale,f.hash"
                     + " FROM code_chunks c JOIN code_files f ON c.project=f.project AND"
                     + " c.path=f.path WHERE c.project=?")) {
       s.setString(1, db.project());
@@ -554,8 +556,11 @@ public final class CodeIndex {
                   rows.getInt(4),
                   rows.getInt(5),
                   rows.getString(6));
-          double[] vector = JSON.readValue(rows.getString(7), double[].class);
-          Embeddings.validate(vector, embedding.dimensions());
+          double[] vector = null;
+          if (withVectors) {
+            vector = JSON.readValue(rows.getString(7), double[].class);
+            Embeddings.validate(vector, embedding.dimensions());
+          }
           String expectedHash = rows.getString(9);
           boolean stale =
               rows.getInt(8) != 0

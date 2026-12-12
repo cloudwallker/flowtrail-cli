@@ -2,6 +2,7 @@ package dev.flowtrail.storage;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import dev.flowtrail.memory.ProjectDatabase;
 import dev.flowtrail.rag.CodeIndex;
 import dev.flowtrail.rag.EmbeddingProvider;
 import dev.flowtrail.rag.Embeddings;
@@ -113,6 +114,21 @@ class CodeIndexTest {
     assertTrue(index.search("query", 20).stale());
     assertTrue(
         index.search("query", 20).hits().stream().anyMatch(h -> h.content().contains("query")));
+  }
+
+  @Test
+  void keywordQueriesDoNotDependOnStoredVectorPayloads() throws Exception {
+    Files.writeString(root.resolve("Orders.java"), "class Orders { void refundOrder() {} }");
+    var index = new CodeIndex(root, Embeddings.mock());
+    index.update();
+    var expected = index.search("refundOrder", 5, CodeIndex.SearchMode.KEYWORD).hits();
+    assertFalse(expected.isEmpty());
+    try (var connection = new ProjectDatabase(root).open();
+        var statement = connection.createStatement()) {
+      statement.executeUpdate("UPDATE code_chunks SET vector='invalid'");
+    }
+    assertEquals(expected, index.search("refundOrder", 5, CodeIndex.SearchMode.KEYWORD).hits());
+    assertThrows(IllegalStateException.class, () -> index.search("refundOrder", 5));
   }
 
   private static final class SwitchableProvider implements EmbeddingProvider {
