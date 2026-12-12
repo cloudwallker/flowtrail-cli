@@ -211,4 +211,10 @@ Automated tests use temporary directories and random ports, without public API d
 
 Project code is licensed under [MIT](LICENSE). Runtime dependency licenses and attribution are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [licenses/](licenses/).
 
+Run `flowtrail init --parents examples/local/flow.json` to create a nested workflow and any missing directories. Existing files are protected.
+
+Keyword retrieval splits adjacent acronyms and title-case words. For `parseJSONValue`, the index keeps the full identifier and adds parse, json and value.
+
+Keyword search recognizes code identifiers embedded in Chinese without spaces. For example, `查询HTTPClient状态` yields `http` and `client` while retaining the full token and Chinese bigrams. Rebuild existing indexes to include the extra terms.
+
 Use `flowtrail validate FILE --show-steps` to preview step IDs and types in execution order. Add `--json` for structured output.

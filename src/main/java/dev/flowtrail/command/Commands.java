@@ -39,6 +39,9 @@ public final class Commands {
     @Parameters(index = "0", arity = "0..1", defaultValue = "flow.json", paramLabel = "FILE")
     Path file;
 
+    @Option(names = "--parents", description = "Create missing parent directories for the example.")
+    boolean parents;
+
     @Override
     public Integer call() throws IOException {
       String example =
@@ -51,6 +54,9 @@ public final class Commands {
                       ]
                     }
                     """;
+      if (parents && file.getParent() != null) {
+        Files.createDirectories(file.getParent());
+      }
       try {
         Files.writeString(file, example, StandardOpenOption.CREATE_NEW);
       } catch (FileAlreadyExistsException exception) {
