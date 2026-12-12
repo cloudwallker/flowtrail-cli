@@ -49,6 +49,10 @@ class FlowTrailTest {
     Path file = directory.resolve("含 空格.json");
     assertEquals(0, invoke("init", file.toString(), "--json").code());
     assertEquals(0, invoke("validate", file.toString()).code());
+    Result preview = invoke("validate", file.toString(), "--show-steps");
+    assertEquals(0, preview.code());
+    assertTrue(preview.out().contains("greeting (text)"));
+    assertTrue(preview.out().indexOf("greeting (text)") < preview.out().indexOf("summary (text)"));
     assertEquals(0, invoke("run", file.toString()).code());
     Files.writeString(file, "my original data");
     assertEquals(1, invoke("init", file.toString()).code());

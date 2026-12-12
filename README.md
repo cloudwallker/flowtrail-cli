@@ -216,3 +216,5 @@ Run `flowtrail init --parents examples/local/flow.json` to create a nested workf
 Keyword retrieval splits adjacent acronyms and title-case words. For `parseJSONValue`, the index keeps the full identifier and adds parse, json and value.
 
 Keyword search recognizes code identifiers embedded in Chinese without spaces. For example, `查询HTTPClient状态` yields `http` and `client` while retaining the full token and Chinese bigrams. Rebuild existing indexes to include the extra terms.
+
+Use `flowtrail validate FILE --show-steps` to preview step IDs and types in execution order. Add `--json` for structured output.

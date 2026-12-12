@@ -72,12 +72,30 @@ public final class Commands {
       mixinStandardHelpOptions = true,
       description = "Validate a task without executing it.")
   public static final class Validate extends OutputCommand {
+    @Option(
+        names = "--show-steps",
+        description = "List the ordered step IDs and types without executing them.")
+    boolean showSteps;
+
     @Parameters(index = "0", paramLabel = "FILE")
     Path file;
 
     @Override
     public Integer call() {
       var flow = new FlowLoader().load(file);
+      if (showSteps) {
+        var steps =
+            flow.steps().stream()
+                .map(step -> Map.of("id", step.id(), "type", step.type()))
+                .toList();
+        var lines =
+            flow.steps().stream().map(step -> step.id() + " (" + step.type() + ")").toList();
+        reporter()
+            .success(
+                Map.of("ok", true, "name", flow.name(), "steps", steps),
+                String.join(System.lineSeparator(), lines));
+        return 0;
+      }
       reporter()
           .success(
               Map.of("ok", true, "name", flow.name(), "stepCount", flow.steps().size()),
