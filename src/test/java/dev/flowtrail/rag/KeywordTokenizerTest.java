@@ -17,6 +17,14 @@ class KeywordTokenizerTest {
   }
 
   @Test
+  void separatesCodeFromAdjacentHanTextWithoutSplittingSurrogatePairs() {
+    assertEquals(
+        List.of("查询httpclient状态", "查询", "http", "client", "状态"),
+        KeywordTokenizer.terms("查询HTTPClient状态"));
+    assertEquals(List.of("𠀀字api", "𠀀字", "api"), KeywordTokenizer.terms("𠀀字API"));
+  }
+
+  @Test
   void preservesHanBigramsAndDeduplicatesStandaloneAcronyms() {
     assertEquals(
         List.of("http", "订单查询", "订单", "单查", "查询"), KeywordTokenizer.terms("HTTP HTTP 订单查询"));

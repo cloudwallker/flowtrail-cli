@@ -14,19 +14,28 @@ public final class KeywordTokenizer {
 
   private KeywordTokenizer() {}
 
+  private static boolean isHan(int codePoint) {
+    return Character.UnicodeScript.of(codePoint) == Character.UnicodeScript.HAN;
+  }
+
   public static List<String> terms(String text) {
     var result = new LinkedHashSet<String>();
     var matcher = WORD.matcher(text);
     while (matcher.find()) {
       String original = matcher.group();
       result.add(original.toLowerCase(Locale.ROOT));
-      for (String part : PARTS.split(original)) {
-        if (!part.isBlank()) result.add(part.toLowerCase(Locale.ROOT));
-      }
       int[] chars = original.codePoints().toArray();
+      int start = 0;
+      for (int end = 1; end <= chars.length; end++) {
+        if (end < chars.length && isHan(chars[end - 1]) == isHan(chars[end])) continue;
+        String run = new String(chars, start, end - start);
+        for (String part : PARTS.split(run)) {
+          if (!part.isBlank()) result.add(part.toLowerCase(Locale.ROOT));
+        }
+        start = end;
+      }
       for (int i = 0; i + 1 < chars.length; i++) {
-        if (Character.UnicodeScript.of(chars[i]) == Character.UnicodeScript.HAN
-            && Character.UnicodeScript.of(chars[i + 1]) == Character.UnicodeScript.HAN) {
+        if (isHan(chars[i]) && isHan(chars[i + 1])) {
           result.add(new String(chars, i, 2));
         }
       }

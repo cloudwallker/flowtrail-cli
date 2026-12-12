@@ -214,3 +214,5 @@ mvn clean verify
 用 `flowtrail init --parents examples/local/flow.json` 可在新目录中初始化示例。已有同名文件会保留。
 
 关键词检索可拆分紧邻首字母大写单词的缩写。以 `parseJSONValue` 为例，保留完整标识符，同时加入 parse、json 和 value。
+
+关键词检索会拆分紧贴中文的代码标识符。例如 `查询HTTPClient状态` 会提取 `http` 与 `client`，同时保留整词和中文双字词。已有索引可通过重建纳入新词。
