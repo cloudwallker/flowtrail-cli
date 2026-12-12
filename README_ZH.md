@@ -212,3 +212,5 @@ mvn clean verify
 本项目代码使用 [MIT](LICENSE)。运行时依赖的许可与署名信息见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 `licenses/`。
 
 用 `flowtrail init --parents examples/local/flow.json` 可在新目录中初始化示例。已有同名文件会保留。
+
+关键词检索可拆分紧邻首字母大写单词的缩写。以 `parseJSONValue` 为例，保留完整标识符，同时加入 parse、json 和 value。

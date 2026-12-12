@@ -9,6 +9,9 @@ import java.util.regex.Pattern;
 public final class KeywordTokenizer {
   private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}_]+");
 
+  private static final Pattern PARTS =
+      Pattern.compile("_+|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])");
+
   private KeywordTokenizer() {}
 
   public static List<String> terms(String text) {
@@ -17,7 +20,7 @@ public final class KeywordTokenizer {
     while (matcher.find()) {
       String original = matcher.group();
       result.add(original.toLowerCase(Locale.ROOT));
-      for (String part : original.replaceAll("([a-z0-9])([A-Z])", "$1 $2").split("[\\s_]+")) {
+      for (String part : PARTS.split(original)) {
         if (!part.isBlank()) result.add(part.toLowerCase(Locale.ROOT));
       }
       int[] chars = original.codePoints().toArray();
